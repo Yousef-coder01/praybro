@@ -13,9 +13,8 @@ module.exports = {
 		try{
 			
 		 const user = await pool.query(`SELECT user_id, city, country FROM users WHERE user_id = $1`,[userId]);
-		 const {city , country} = user.rows[0];
-
 		if(user.rows.length > 0){
+			const {city , country} = user.rows[0];
 			await interaction.reply({ embeds: [await prayerTimes(city,country)]});
 		}
 		else{
