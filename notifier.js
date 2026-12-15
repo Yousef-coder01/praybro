@@ -1,15 +1,16 @@
 const pool = require('./db');
 const { EmbedBuilder } = require('discord.js');
 const { getPrayerTimes } = require('./prayers.js');
+const { t } = require('./locales');
 
 // Remembers the last notification sent to each channel, so the same prayer
 // is never posted twice in one channel on the same day.
-// Key: channel_id -> Value: "YYYY-MM-DD|Prayer Name"
+// Key: channel_id -> Value: "YYYY-MM-DD|prayerKey" (e.g. "2026-12-15|fajr")
 const lastNotified = new Map();
 
 const startNotifier = async (client) => {
     try {
-        const data = await pool.query(`SELECT server_id, city, country, channel_id, notifications FROM servers`);
+        const data = await pool.query(`SELECT server_id, city, country, channel_id, notifications, language FROM servers`);
         const servers = data.rows;
         
         for (const server of servers) {
@@ -52,41 +53,47 @@ const startNotifier = async (client) => {
                 parseInt(element[1].split(':')[1])
             );
 
-            let prayerName;
-            let prayerDescription;
+            // prayerKey matches a key in locales/en.js and locales/ar.js
+            let prayerKey;
+            let emoji;
 
             switch (true) {
                 case currentHrs === hrs[0] && currentMin === min[0]:
-                    prayerName = 'Fajr Prayer';
-                    prayerDescription = '🌄 Time for Fajr!';
+                    prayerKey = 'fajr';
+                    emoji = '🌄';
                     break;
 
                 case currentHrs === hrs[2] && currentMin === min[2]:
-                    prayerName = 'Dhuhr Prayer';
-                    prayerDescription = '☀️ Time for Dhuhr!';
+                    prayerKey = 'dhuhr';
+                    emoji = '☀️';
                     break;
 
                 case currentHrs === hrs[3] && currentMin === min[3]:
-                    prayerName = 'Asr Prayer';
-                    prayerDescription = '☀️ Time for Asr!';
+                    prayerKey = 'asr';
+                    emoji = '☀️';
                     break;
 
                 case currentHrs === hrs[5] && currentMin === min[5]:
-                    prayerName = 'Maghrib Prayer';
-                    prayerDescription = '🌆 Time for Maghrib!';
+                    prayerKey = 'maghrib';
+                    emoji = '🌆';
                     break;
 
                 case currentHrs === hrs[6] && currentMin === min[6]:
-                    prayerName = 'Isha Prayer';
-                    prayerDescription = '🌃 Time for Isha!';
+                    prayerKey = 'isha';
+                    emoji = '🌃';
                     break;
             }
 
-            if (!prayerName) continue;
+            if (!prayerKey) continue;
+
+            const lang = server.language;
+            const prayer = t(lang, prayerKey); // "Fajr" or "الفجر"
+            const prayerName = t(lang, 'notifyTitle', { prayer }); // "Fajr Prayer" or "صلاة الفجر"
+            const prayerDescription = `${emoji} ${t(lang, 'notifyDescription', { prayer })}`;
 
             // Today's date in the location's timezone ('en-CA' formats as YYYY-MM-DD)
             const today = new Intl.DateTimeFormat('en-CA', { timeZone: timezone }).format(new Date());
-            const notificationKey = `${today}|${prayerName}`;
+            const notificationKey = `${today}|${prayerKey}`;
 
             // Already sent this prayer to this channel today -> skip
             if (lastNotified.get(channelId) === notificationKey) continue;
