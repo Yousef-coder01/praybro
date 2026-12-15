@@ -4,7 +4,7 @@ const{nextPrayerHandler} = require('../../prayers.js');
 const { SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
-	data: new SlashCommandBuilder().setName('nextprayer').setDescription('Provides next prayer'),
+	data: new SlashCommandBuilder().setName('nextprayer').setDescription('Show the next prayer | عرض الصلاة القادمة'),
 	async execute(interaction) {
 
 		const userId = interaction.user.id;

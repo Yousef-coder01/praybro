@@ -6,7 +6,7 @@ const{prayerTimes} = require('../../prayers.js');
 
 const { SlashCommandBuilder } = require('discord.js');
 module.exports = {
-    data: new SlashCommandBuilder().setName('prayertimes').setDescription('Provides prayer times'),
+    data: new SlashCommandBuilder().setName('prayertimes').setDescription('Show today\'s prayer times | عرض مواقيت الصلاة اليوم'),
     async execute(interaction) {
 
        const userId = interaction.user.id;

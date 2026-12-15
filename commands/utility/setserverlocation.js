@@ -3,10 +3,10 @@ const { SlashCommandBuilder } = require('discord.js');
 const { t } = require('../../locales');
 
 module.exports = {
-	data: new SlashCommandBuilder().setName('setserverlocation').setDescription('Set a the server country and city for timings').addStringOption( option => 
-        option.setName('country').setDescription('name of the country').setRequired(true)
+	data: new SlashCommandBuilder().setName('setserverlocation').setDescription('Set the server country and city for notifications | تحديد دولة ومدينة السيرفر للإشعارات').addStringOption( option => 
+        option.setName('country').setDescription('Country name in English | اسم الدولة بالإنجليزية').setRequired(true)
     ).addStringOption( option => 
-        option.setName('city').setDescription('name of the city').setRequired(true)
+        option.setName('city').setDescription('City name in English | اسم المدينة بالإنجليزية').setRequired(true)
     ),
 	async execute(interaction) {
 		// interaction.guild is the object representing the Guild in which the command was run    

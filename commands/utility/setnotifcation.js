@@ -2,15 +2,15 @@ const pool = require('../../db');
 const { SlashCommandBuilder } = require('discord.js');
 const { t } = require('../../locales');
 module.exports = {
-	data: new SlashCommandBuilder().setName('setnotification').setDescription('Turn on/off prayer notification')
+	data: new SlashCommandBuilder().setName('setnotification').setDescription('Turn prayer notifications on or off | تشغيل أو إيقاف إشعارات الصلاة')
     .addStringOption(option =>
     option
         .setName('status')
-        .setDescription('Turn prayer notifications on or off')
+        .setDescription('On or off | تشغيل أو إيقاف')
         .setRequired(true)
         .addChoices(
-            { name: 'On', value: 'on' },
-            { name: 'Off', value: 'off' }
+            { name: 'On | تشغيل', value: 'on' },
+            { name: 'Off | إيقاف', value: 'off' }
         )
 ),
 	async execute(interaction) {
