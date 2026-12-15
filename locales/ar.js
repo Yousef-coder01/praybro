@@ -25,5 +25,7 @@ module.exports = {
     notificationsOn: 'تم تشغيل الإشعارات',
     notificationsOff: 'تم إيقاف الإشعارات',
     languageSet: 'تم تغيير اللغة إلى العربية',
+    serverLanguageSet: 'تم تغيير لغة السيرفر إلى العربية',
+    noPermission: 'تحتاج إلى صلاحية إدارة السيرفر لتغيير لغة السيرفر.',
     error: 'حدث خطأ ما',
 };

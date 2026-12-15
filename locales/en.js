@@ -23,5 +23,7 @@ module.exports = {
     notificationsOn: 'Notifications are on',
     notificationsOff: 'Notifications are off',
     languageSet: 'Language set to English',
+    serverLanguageSet: 'Server language set to English',
+    noPermission: 'You need the "Manage Server" permission to change the server language.',
     error: 'Something went wrong',
 };
