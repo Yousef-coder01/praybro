@@ -2,6 +2,11 @@ const pool = require('./db');
 const { EmbedBuilder } = require('discord.js');
 const { getPrayerTimes } = require('./prayers.js');
 
+// Remembers the last notification sent to each channel, so the same prayer
+// is never posted twice in one channel on the same day.
+// Key: channel_id -> Value: "YYYY-MM-DD|Prayer Name"
+const lastNotified = new Map();
+
 const startNotifier = async (client) => {
     try {
         const data = await pool.query(`SELECT server_id, city, country, channel_id, notifications FROM servers`);
@@ -78,6 +83,16 @@ const startNotifier = async (client) => {
             }
 
             if (!prayerName) continue;
+
+            // Today's date in the location's timezone ('en-CA' formats as YYYY-MM-DD)
+            const today = new Intl.DateTimeFormat('en-CA', { timeZone: timezone }).format(new Date());
+            const notificationKey = `${today}|${prayerName}`;
+
+            // Already sent this prayer to this channel today -> skip
+            if (lastNotified.get(channelId) === notificationKey) continue;
+
+            // Record it before sending, so an overlapping tick can't send it again
+            lastNotified.set(channelId, notificationKey);
 
             const embed = new EmbedBuilder()
                 .setTitle(prayerName)
