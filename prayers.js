@@ -1,4 +1,5 @@
 const { EmbedBuilder} = require('discord.js');
+const { t } = require('./locales');
 
 
 const getPrayerTimes = async (city,country) => {
@@ -64,7 +65,7 @@ const getPrayerTimingsInMin = async (city,country) =>{
 
 
 
-const nextPrayerHandler = async (city,country) => {
+const nextPrayerHandler = async (city,country,lang = 'en') => {
 
  const data =  await getPrayerTimingsInMin(city,country);
  const prayers = await getPrayerTimes(city,country);
@@ -102,41 +103,41 @@ const nextPrayerHandler = async (city,country) => {
 switch(true){
 
     case prayerTimingsInMin[0] > timeInMin :
-        return embed.setTitle('Next Prayer').addFields({name:`🌄 ${prayerTimings[0][0]}`, value:`⏰ ${prayerTimings[0][1]}`}).setFooter({text:`📍 ${city}, ${country}`}).setColor(0x37589E);
+        return embed.setTitle(t(lang, 'nextPrayerTitle')).addFields({name:`🌄 ${t(lang, 'fajr')}`, value:`⏰ ${prayerTimings[0][1]}`}).setFooter({text:`📍 ${city}, ${country}`}).setColor(0x37589E);
     case prayerTimingsInMin[2] > timeInMin :
-        return  embed.setTitle('Next Prayer').addFields({name:`☀️ ${prayerTimings[2][0]}`, value:`⏰ ${prayerTimings[2][1]}`}).setFooter({text:`📍 ${city}, ${country}`}).setColor(0xFFC938);
+        return  embed.setTitle(t(lang, 'nextPrayerTitle')).addFields({name:`☀️ ${t(lang, 'dhuhr')}`, value:`⏰ ${prayerTimings[2][1]}`}).setFooter({text:`📍 ${city}, ${country}`}).setColor(0xFFC938);
         break;
     case prayerTimingsInMin[3]  > timeInMin :
-        return  embed.setTitle('Next Prayer').addFields({name:`☀️ ${prayerTimings[3][0]}`, value:`⏰ ${prayerTimings[3][1]}`}).setFooter({text:`📍 ${city}, ${country}`}).setColor(0xFFC938);
+        return  embed.setTitle(t(lang, 'nextPrayerTitle')).addFields({name:`☀️ ${t(lang, 'asr')}`, value:`⏰ ${prayerTimings[3][1]}`}).setFooter({text:`📍 ${city}, ${country}`}).setColor(0xFFC938);
         break;
     case prayerTimingsInMin[5] > timeInMin :
-        return  embed.setTitle('Next Prayer').addFields({name:`🌆 ${prayerTimings[5][0]}`, value:`⏰ ${prayerTimings[5][1]}`}).setFooter({text:`📍 ${city}, ${country}`}).setColor(0xA13251);     
+        return  embed.setTitle(t(lang, 'nextPrayerTitle')).addFields({name:`🌆 ${t(lang, 'maghrib')}`, value:`⏰ ${prayerTimings[5][1]}`}).setFooter({text:`📍 ${city}, ${country}`}).setColor(0xA13251);     
         break;
     case prayerTimingsInMin[6]  > timeInMin :
-        return  embed.setTitle('Next Prayer').addFields({name:`🌃 ${prayerTimings[6][0]}`, value:`⏰ ${prayerTimings[6][1]}`}).setFooter({text:`📍 ${city}, ${country}`}).setColor(0x22047D);;
+        return  embed.setTitle(t(lang, 'nextPrayerTitle')).addFields({name:`🌃 ${t(lang, 'isha')}`, value:`⏰ ${prayerTimings[6][1]}`}).setFooter({text:`📍 ${city}, ${country}`}).setColor(0x22047D);;
         break;
     default:
-        return embed.setTitle('Next Prayer').addFields({name:`🌄 ${prayerTimings[0][0]} - tommorow`, value:`⏰ ${prayerTimings[0][1]}`}).setFooter({text:`📍 ${city}, ${country}`}).setColor(0x37589E);;
+        return embed.setTitle(t(lang, 'nextPrayerTitle')).addFields({name:`🌄 ${t(lang, 'fajr')} - ${t(lang, 'tomorrow')}`, value:`⏰ ${prayerTimings[0][1]}`}).setFooter({text:`📍 ${city}, ${country}`}).setColor(0x37589E);;
 
 
 }
 }
 
 
-const prayerTimes = async (city,country) =>{
+const prayerTimes = async (city,country,lang = 'en') =>{
 const ptimings = await getPrayerTimes(city,country);
- timings = ptimings.timings;
+ const timings = ptimings.timings;
  timings.splice(7,4);
 
 const embed = new EmbedBuilder()
-    .setTitle('Prayer Times')
+    .setTitle(t(lang, 'prayerTimesTitle'))
     .setDescription(`📍${ptimings.city}, ${ptimings.country}\n`)
     .addFields(
-        { name: '🌅 Fajr', value: timings[0][1], inline: false },
-        { name: '☀️ Dhuhr', value: timings[2][1], inline: false },
-        { name: '🌤️ Asr', value: timings[3][1], inline: false },
-        { name: '🌇 Maghrib', value: timings[5][1], inline: false },
-        { name: '🌙 Isha', value: timings[6][1], inline: false }
+        { name: `🌅 ${t(lang, 'fajr')}`, value: timings[0][1], inline: false },
+        { name: `☀️ ${t(lang, 'dhuhr')}`, value: timings[2][1], inline: false },
+        { name: `🌤️ ${t(lang, 'asr')}`, value: timings[3][1], inline: false },
+        { name: `🌇 ${t(lang, 'maghrib')}`, value: timings[5][1], inline: false },
+        { name: `🌙 ${t(lang, 'isha')}`, value: timings[6][1], inline: false }
     )
     .setTimestamp();
 
