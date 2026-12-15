@@ -2,6 +2,7 @@ const pool = require('./db');
 const { EmbedBuilder } = require('discord.js');
 const { getPrayerTimes } = require('./prayers.js');
 const { t } = require('./locales');
+const { sendIslamicEventIfDue } = require('./islamicEvents.js');
 
 // Remembers the last notification sent to each channel, so the same prayer
 // is never posted twice in one channel on the same day.
@@ -52,6 +53,9 @@ const startNotifier = async (client) => {
             const min = timings.map(element =>
                 parseInt(element[1].split(':')[1])
             );
+
+            // Ramadan/Eid reminders and the Eid greeting, 15 minutes after Maghrib (index 5)
+            await sendIslamicEventIfDue(channel, server.language, timings[5][1], timezone, currentHrs * 60 + currentMin);
 
             // prayerKey matches a key in locales/en.js and locales/ar.js
             let prayerKey;
